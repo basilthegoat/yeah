@@ -1,0 +1,65 @@
+name: Build OMORI APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: 17
+          distribution: temurin
+          cache: gradle
+          cache-dependency-path: |
+            android/build.gradle
+            android/app/build.gradle
+            android/gradle/wrapper/gradle-wrapper.properties
+
+      - name: Build nwcompat
+        run: |
+          cd nwcompat
+          pnpm install
+          pnpm build
+
+      - name: Copy nwcompat bundle to android assets
+        run: |
+          mkdir -p android/app/src/main/assets/js
+          cp nwcompat/nwcompat-loader-main.js android/app/src/main/assets/js/main.js
+          cp nwcompat/nwcompat.css android/app/src/main/assets/
+          cp nwcompat/nwcompat.js android/app/src/main/assets/
+          cp nwcompat/index.html android/app/src/main/assets/
+          cp nwcompat/index-oneloader.html android/app/src/main/assets/
+          cp nwcompat/nwcompat-loader-oneloader.js android/app/src/main/assets/
+          cp nwcompat/dist/* android/app/src/main/assets/
+
+      - name: Build Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-configuration-cache --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: OMORI-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
