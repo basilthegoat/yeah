@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="charcoal_dark">#121212</color>
+    <color name="charcoal_surface">#1E1E1E</color>
+    <color name="charcoal_card">#2A2A2A</color>
+    <color name="teal_primary">#008080</color>
+    <color name="teal_light">#00A8A8</color>
+    <color name="text_primary">#EDEDEE</color>
+    <color name="text_secondary">#9AA0A6</color>
+    <color name="divider_color">#333333</color>
+</resources>

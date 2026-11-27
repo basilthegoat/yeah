@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OMORI</string>
+
+    <string name="preference_key">key</string>
+    <string name="preference_directory">directory</string>
+    <string name="preference_oneloader">oneloader</string>
+    <string name="preference_force60">force60</string>
+    <string name="preference_logs">logs</string>
+    <string name="preference_logs_clear">logs_clear</string>
+    <string name="preference_about">about</string>
+
+    <string name="about_title">OMORI Android Port</string>
+    <string name="about_message">OMORI Android Port — Unofficial community project.\n\nAndroid port and compatibility work are credited to their respective contributors (including Indra Sundanese and upstream fifomori/nwcompat contributors).\n\nThis project is not affiliated with or endorsed by OMOCAT. Original OMORI game content and assets remain the property of their respective rights holders.\n\nOptimized by Riski for Poco F5.</string>
+</resources>

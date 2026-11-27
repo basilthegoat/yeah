@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory android:title="General">
+        <Preference
+            android:key="@string/preference_directory"
+            android:title="Select installation directory" />
+        <EditTextPreference
+            android:key="@string/preference_key"
+            android:selectAllOnFocus="true"
+            android:singleLine="true"
+            android:title="Enter decryption key" />
+        <SwitchPreference
+            android:defaultValue="false"
+            android:dependency="@string/preference_directory"
+            android:key="@string/preference_oneloader"
+            android:title="Enable OneLoader" />
+        <SwitchPreference
+            android:defaultValue="true"
+            android:key="@string/preference_force60"
+            android:summary="Force the display to 60 Hz. Turn off to test if 120 Hz fixes cutscene freezes."
+            android:title="Force 60 Hz display mode" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="About">
+        <Preference
+            android:key="@string/preference_about"
+            android:summary="OMORI Android Port (Community Edition). Powered by nwcompat &amp; OneLoader."
+            android:title="About &amp; Disclaimer" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="Debug">
+        <Preference
+            android:key="@string/preference_logs"
+            android:title="Save debug logs" />
+        <Preference
+            android:key="@string/preference_logs_clear"
+            android:summary="App restart is needed"
+            android:title="Clear debug logs" />
+    </PreferenceCategory>
+</PreferenceScreen>
